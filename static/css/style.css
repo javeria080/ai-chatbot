@@ -1,0 +1,271 @@
+/* static/css/style.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f3f0; /* Light coffee background */
+    color: #333;
+}
+
+header {
+    background-color: #4a2c2a; /* Dark coffee */
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+}
+
+.cart-summary {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.checkout-btn, .place-order-btn, .back-home-btn {
+    background-color: #a0522d; /* Sienna brown */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin-left: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: normal;
+}
+
+main {
+    padding: 20px;
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+/* Menu Grid */
+.menu-grid {
+    flex: 2;
+    padding-right: 20px;
+    border-right: 1px solid #ddd;
+}
+
+.menu-grid h2 {
+    color: #4a2c2a;
+    border-bottom: 2px solid #a0522d;
+    padding-bottom: 10px;
+}
+
+.coffee-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.coffee-card img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.price {
+    font-size: 1.2em;
+    color: #a0522d;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.add-btn, .remove-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.add-btn {
+    background-color: #4a2c2a;
+    color: white;
+}
+
+.remove-btn {
+    background-color: #cc0000;
+    color: white;
+    margin-left: 10px;
+}
+
+/* Cart Details */
+.cart-details {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cart-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cart-details li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95em;
+}
+
+.totals-breakdown p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+.totals-breakdown h3 {
+    border-top: 2px solid #4a2c2a;
+    padding-top: 10px;
+    margin-top: 10px;
+    color: #a0522d;
+}
+
+/* Checkout Page */
+.checkout-page {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 40px;
+}
+
+.order-summary, .checkout-form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 40%;
+}
+
+.checkout-form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.checkout-form input[type="text"], 
+.checkout-form input[type="tel"],
+.checkout-form select {
+    width: 90%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.place-order-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: #a0522d;
+    margin-left: 0;
+}
+
+/* Confirmation Page */
+.confirmation-page {
+    justify-content: center;
+}
+
+.confirmation-box {
+    text-align: center;
+    padding: 40px;
+    border: 3px solid #00a000;
+    background-color: #e6ffe6;
+    border-radius: 10px;
+}
+
+.track-info {
+    margin-top: 20px;
+    font-style: italic;
+    color: #333;
+}
+
+/* --- Chatbot Styling --- */
+
+#chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    height: 400px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    background: white;
+    z-index: 1000;
+}
+
+#chatbot-header {
+    padding: 10px;
+    background-color: #4a2c2a;
+    color: white;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-weight: bold;
+}
+
+#chatbot-body {
+    flex-grow: 1;
+    padding: 10px;
+    overflow-y: auto;
+    border-bottom: 1px solid #eee;
+}
+
+#chatbot-footer {
+    display: flex;
+    padding: 10px;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    margin-right: -1px; 
+}
+
+#send-btn {
+    background-color: #a0522d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+
+/* Chat Messages */
+.message {
+    padding: 8px 12px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background-color: #d1e7dd; /* Light green */
+    margin-left: auto;
+    text-align: right;
+}
+
+.bot-message {
+    background-color: #f1f1f1; /* Light gray */
+    margin-right: auto;
+    text-align: left;
+}

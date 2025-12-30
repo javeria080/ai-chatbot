@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Micky Bot Coffee Ordering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Micky Bot Coffee Co.</h1>
+        <div class="cart-summary">
+            🛒 Cart: <span id="item-count">{{ totals.item_count }}</span> items | Total: <span id="grand-total">${{ '%.2f' | format(totals.grand_total) }}</span>
+            <a href="{{ url_for('checkout') }}" class="checkout-btn">Proceed to Checkout</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="menu-grid">
+            <h2>Our Coffee Menu</h2>
+            {% for id, item in menu.items() %}
+            <div class="coffee-card">
+                <img src="static/images/{{ item.image }}" alt="{{ item.name }}" onerror="this.src='https://via.placeholder.com/150'">
+                <h3>{{ item.name }}</h3>
+                <p class="price">${{ '%.2f' | format(item.price) }}</p>
+                <form action="{{ url_for('update_cart') }}" method="POST" style="display:inline;">
+                    <input type="hidden" name="item_id" value="{{ id }}">
+                    <input type="hidden" name="action" value="add">
+                    <button type="submit" class="add-btn">Add to Cart</button>
+                </form>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="cart-details">
+            <h2>Your Order Summary</h2>
+            {% if totals.cart %}
+                <ul>
+                {% for item in totals.cart %}
+                    <li>
+                        {{ item.name }} (x{{ item.quantity }}) - ${{ '%.2f' | format(item.price * item.quantity) }}
+                        <form action="{{ url_for('update_cart') }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="item_id" value="{{ item.id }}">
+                            <input type="hidden" name="action" value="remove">
+                            <button type="submit" class="remove-btn">Remove All</button>
+                        </form>
+                    </li>
+                {% endfor %}
+                </ul>
+                <div class="totals-breakdown">
+                    <p>Item Total: ${{ '%.2f' | format(totals.item_total) }}</p>
+                    <p>Delivery Fee: ${{ '%.2f' | format(totals.delivery_fee) }}</p>
+                    <h3>Grand Total: ${{ '%.2f' | format(totals.grand_total) }}</h3>
+                </div>
+            {% else %}
+                <p>Your cart is empty. Add some delicious coffee!</p>
+            {% endif %}
+        </section>
+    </main>
+    
+    <div id="chatbot-container">
+        <div id="chatbot-header">Micky Bot (AI)</div>
+        <div id="chatbot-body">
+            <div class="message bot-message">Hello! I'm Micky Bot. I can help you with menu details, ordering, and payment questions.</div>
+        </div>
+        <div id="chatbot-footer">
+            <input type="text" id="user-input" placeholder="Ask Micky Bot...">
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

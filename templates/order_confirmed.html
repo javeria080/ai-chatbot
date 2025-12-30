@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Order Confirmed! 🎉</h1>
+    </header>
+
+    <main class="confirmation-page">
+        <div class="confirmation-box">
+            <h2>Thank you, {{ summary.name }}!</h2>
+            <p>Your order has been successfully placed and is now being prepared.</p>
+            
+            <h3>Order Details:</h3>
+            <ul>
+                <li>Delivery to: {{ summary.address }}</li>
+                <li>Payment Method: {{ summary.payment_type.upper() }}</li>
+                <li>Total Items: {{ summary.item_count }}</li>
+                <li>**GRAND TOTAL: ${{ '%.2f' | format(summary.grand_total) }}**</li>
+            </ul>
+            
+            <p class="track-info">You can check your order status later by asking Micky Bot about "Order Tracking"!</p>
+            <a href="{{ url_for('index') }}" class="back-home-btn">Start a New Order</a>
+        </div>
+    </main>
+</body>
+</html>
